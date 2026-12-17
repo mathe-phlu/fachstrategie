@@ -12,8 +12,8 @@
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8eaee);--mute:light-dark(#5a606b,#9aa1ad);
 --rule:light-dark(#dfe2e7,#262b33);--soft:light-dark(#f4f6f9,#161a21);
---red:light-dark(#c1121f,#ff6b74);--blue:light-dark(#0b4f8a,#7fb6ea);--blue2:light-dark(#dbe8f4,#18324a);
---deep:light-dark(#0b3a66,#2b6cb0);--c1:light-dark(#cfe0f0,#1a2f45);--c1s:light-dark(#a9c9e8,#2a4a6c);--c2:light-dark(#8db8de,#2c5680);--c2s:light-dark(#6a9fd2,#3b6c9e);--c3:light-dark(#3d7ab5,#3d7ab5);--c3h:light-dark(#336ca3,#4a88c4);--c3s:light-dark(#0b3a66,#1b5a97)}
+--red:light-dark(#c1121f,#ff6b74);--blue:light-dark(#745727,#d9b77a);--blue2:light-dark(#f1e8d8,#2a2216);
+--deep:light-dark(#4d3a1a,#8a6a33);--lb:light-dark(#f4eee3,#221c13);--lbh:light-dark(#eadfcb,#2e2619);--c1:light-dark(#efe5d3,#2a2217);--c1s:light-dark(#e2d0ae,#3f3220);--c2:light-dark(#d4b98a,#5a4627);--c2s:light-dark(#c3a06a,#6e5631);--c3:light-dark(#9b7534,#9b7534);--c3h:light-dark(#8a672c,#ad8540);--c3s:light-dark(#4d3a1a,#6b5124)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Literata,Georgia,serif;overflow-x:clip}
@@ -40,12 +40,13 @@ p{margin:0 0 14px;max-width:68ch}
 .pie .r1{fill:var(--c1)}.pie .r2{fill:var(--c2)}.pie .r3{fill:var(--c3)}
 .pie .sl.on .r1{fill:var(--c1s)}.pie .sl.on .r2{fill:var(--c2s)}.pie .sl.on .r3{fill:var(--c3s)}
 .pie .sl:hover .r3{fill:var(--c3h)}.pie .sl.on:hover .r3{fill:var(--c3s)}
-.pie .sl text{fill:#fff;font:600 15px Inter,system-ui,sans-serif;pointer-events:none}
+.pie .sl text{fill:var(--ink);font:600 15px Inter,system-ui,sans-serif;pointer-events:none}
+.pie .lb{fill:var(--lb)}.pie .sl:hover .lb{fill:var(--lbh)}.pie .sl.on .lb{fill:var(--deep)}
 .pie .sl.on text{fill:#fff}
 .pie .mid circle{fill:var(--deep);stroke:var(--bg);stroke-width:5}
 .pie .mid.on circle{stroke:var(--c2);stroke-width:6}
 .pie .mid text{fill:#fff;pointer-events:none;font-family:Literata,Georgia,serif}
-.pie .sl:focus-visible .r3,.pie .mid:focus-visible circle{stroke:var(--ink);stroke-width:4}
+.pie .sl:focus-visible .lb,.pie .mid:focus-visible circle{stroke:var(--ink);stroke-width:4}
 .key{list-style:none;padding:0;margin:14px auto 0;max-width:600px;display:grid;gap:6px;font:15px/1.3 Inter,system-ui,sans-serif}
 .key li{display:flex;gap:10px;align-items:center}
 .sw{flex:none;width:18px;height:18px;border-radius:4px}
@@ -72,7 +73,7 @@ figcaption{font:14px/1.4 Inter,system-ui,sans-serif;color:var(--mute);margin-top
 .tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:18px 0}
 .tile{font:600 15px/1.3 Inter,system-ui,sans-serif;text-align:left;color:var(--ink);background:var(--blue2);border:0;border-radius:8px;padding:14px;min-height:110px;cursor:pointer;display:flex;flex-direction:column;gap:10px}
 .tile .n{font:600 22px/1 Literata,Georgia,serif;color:var(--blue)}
-.tile:hover{background:var(--c3)}
+.tile:hover{background:var(--c1s)}
 .tile.on{background:var(--blue);color:#fff}.tile.on .n{color:#fff}
 .tile:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .pt{display:none;max-width:76ch}.pt.on{display:block}
@@ -117,7 +118,7 @@ footer{font:14px/1.5 Inter,system-ui,sans-serif;color:var(--mute);border:0!impor
    <svg class="pie" viewBox="0 0 640 640" role="group" aria-label="Sechs Zieldimensionen um die Mathematik, je in drei Ringen">
     <g id="slices"></g>
     <g class="mid" data-id="z0" tabindex="0" role="button" aria-label="Leitidee und Handlungsfelder">
-     <circle cx="320" cy="320" r="96"/>
+     <circle cx="320" cy="320" r="90"/>
      <text x="320" y="314" text-anchor="middle" font-size="25" font-weight="700">Mathematik</text>
      <text x="320" y="340" text-anchor="middle" font-size="14">Muster, Strukturen,</text>
      <text x="320" y="358" text-anchor="middle" font-size="14">Beziehungen</text>
@@ -197,15 +198,16 @@ footer{font:14px/1.5 Inter,system-ui,sans-serif;color:var(--mute);border:0!impor
 <script>
 {
 const dims=[["z1","Kompetenzorientierung"],["z2","Kognitive Aktivierung"],["z3","Problemlösen und Flexibilität"],["z4","Sprache"],["z5","Kooperation"],["z6","Differenzierung"]];
-const c=320,R=[96,158,222,314],f=v=>v.toFixed(1);
+const c=320,R=[92,150,208,266],L=[276,316],f=v=>v.toFixed(1);
 const P=(deg,r)=>{const a=(deg-90)*Math.PI/180;return [c+Math.cos(a)*r,c+Math.sin(a)*r]};
 const arc=(a0,a1,r0,r1)=>{const [x0,y0]=P(a0,r1),[x1,y1]=P(a1,r1),[x2,y2]=P(a1,r0),[x3,y3]=P(a0,r0);
  return `M${f(x0)},${f(y0)}A${r1},${r1} 0 0,1 ${f(x1)},${f(y1)}L${f(x2)},${f(y2)}A${r0},${r0} 0 0,0 ${f(x3)},${f(y3)}Z`};
 const g=document.getElementById('slices');
-g.innerHTML=dims.map(([id,name],i)=>{const a0=i*60-30,a1=a0+60,m=a0+30,low=m>90&&m<270,r=low?274:262;
+g.innerHTML=dims.map(([id,name],i)=>{const a0=i*60-30,a1=a0+60,m=a0+30,low=m>90&&m<270,r=low?301:291;
  const [sx,sy]=P(low?m+29:m-29,r),[ex,ey]=P(low?m-29:m+29,r);
  return `<g class="sl${i?'':' on'}" data-id="${id}" tabindex="0" role="button" aria-label="${name}">`+
  [0,1,2].map(k=>`<path class="r${k+1}" d="${arc(a0,a1,R[k],R[k+1])}"/>`).join('')+
+ `<path class="lb" d="${arc(a0+.6,a1-.6,L[0],L[1])}"/>`+
  `<path id="lp${i}" d="M${f(sx)},${f(sy)}A${r},${r} 0 0,${low?0:1} ${f(ex)},${f(ey)}" fill="none" stroke="none"/>`+
  `<text><textPath href="#lp${i}" startOffset="50%" text-anchor="middle">${name}</textPath></text></g>`}).join('');
 const pie=document.querySelector('.pie');
