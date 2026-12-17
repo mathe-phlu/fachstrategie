@@ -67,6 +67,11 @@ p{margin:0 0 14px;max-width:68ch}
 .ov{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 .ov button{width:100%;text-align:left;font:600 16px Inter,system-ui,sans-serif;color:var(--ink);background:var(--soft);border:0;border-radius:8px;padding:12px 14px;min-height:44px;cursor:pointer}
 .ov button:hover{background:var(--blue2)}
+.ov0{width:100%;text-align:left;font:600 16px Inter,system-ui,sans-serif;color:#fff;background:var(--deep);border:0;border-radius:999px;padding:12px 20px;min-height:48px;cursor:pointer;display:flex;gap:12px;align-items:center}
+.ov0 span{font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.ov0:hover{background:var(--c3s)}
+.ovh{font:600 13px/1.3 Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:22px 0 8px}
+.ov button{box-shadow:inset 4px 0 0 var(--c3)}
 .ring{border-top:1px solid var(--rule);padding:12px 12px 4px;margin:0 -12px;border-radius:8px;transition:opacity .2s,background .2s}
 .dim.hasHi .ring{opacity:.45}.dim.hasHi .ring.hi{opacity:1;background:var(--soft);border-top-color:transparent;box-shadow:inset 4px 0 0 var(--c3)}
 .ring h4{margin:0 0 6px;font:600 15px/1.3 Inter,system-ui,sans-serif;display:flex;gap:8px;align-items:center}
@@ -84,20 +89,23 @@ p{margin:0 0 14px;max-width:68ch}
 figure{margin:0}
 figure img{max-width:100%;height:auto;display:block;border-radius:6px;border:1px solid var(--rule)}
 figcaption{font:14px/1.4 Inter,system-ui,sans-serif;color:var(--mute);margin-top:8px}
-.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:18px 0}
-.tile{font:600 15px/1.3 Inter,system-ui,sans-serif;text-align:left;color:var(--ink);background:var(--blue2);border:0;border-radius:8px;padding:14px;min-height:110px;cursor:pointer;display:flex;flex-direction:column;gap:10px}
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:18px 0 0}
+.tile{position:relative;hyphens:auto;-webkit-hyphens:auto;font:600 15px/1.3 Inter,system-ui,sans-serif;text-align:left;color:var(--ink);background:var(--soft);border:0;border-radius:8px;padding:14px;min-height:110px;cursor:pointer;display:flex;flex-direction:column;gap:10px}
 .tile .n{font:600 22px/1 Literata,Georgia,serif;color:var(--blue)}
 .tile:hover{background:var(--c1s)}
-.tile.on{background:var(--blue);color:#fff}.tile.on .n{color:#fff}
+.tile.on{background:var(--blue2);border-radius:8px 8px 0 0}.tile.on::after{content:"";position:absolute;left:0;right:0;top:100%;height:12px;background:var(--blue2)}
 .tile:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.pt{display:none;max-width:76ch}.pt.on{display:block}
+.pt{display:none;background:var(--blue2);border-radius:10px;padding:24px 28px 14px;margin-top:10px}.pt.on{display:block}
+.pt.first{border-top-left-radius:0}.pt.last{border-top-right-radius:0}
+.pt h3{margin-top:0}
 .pt h3{color:var(--blue)}
 .q{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;position:relative}
 .q div{background:var(--blue2);border-radius:8px;padding:16px;font:15px/1.4 Inter,system-ui,sans-serif;min-height:96px}
 .q div:nth-child(odd){padding-right:44px}.q div:nth-child(even){padding-left:44px}
 .q b{display:block;font-size:16px;color:var(--blue);margin-bottom:4px}
 .q::after{content:"PDCA";position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:74px;height:74px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font:600 15px/1 Inter,system-ui,sans-serif;border:5px solid var(--bg)}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:6px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:6px;align-items:start}
+.cards .card:nth-child(3){grid-column:2;grid-row:1/span 2;align-self:stretch}
 .card{background:var(--soft);border-radius:10px;padding:18px 18px 8px}
 .card h4,.fig summary{font:600 16px/1.3 Inter,system-ui,sans-serif;color:var(--blue);margin:0 0 10px}
 .pts{list-style:none;padding:0;margin:0 0 12px;max-width:72ch}
@@ -111,6 +119,8 @@ footer{font:14px/1.5 Inter,system-ui,sans-serif;color:var(--mute);border:0!impor
  .hero,.cols{grid-template-columns:minmax(0,1fr)}
  .aims,.cards{grid-template-columns:minmax(0,1fr)}
  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tile.on{border-radius:8px}.tile.on::after{display:none}.pt.first,.pt.last{border-radius:10px}
+ .cards .card:nth-child(3){grid-column:auto;grid-row:auto}
 }
 </style>
 </head>
@@ -148,7 +158,9 @@ footer{font:14px/1.5 Inter,system-ui,sans-serif;color:var(--mute);border:0!impor
   <div class="panel">
    <div class="ptop"><p class="kicker">Kuchenstück, einzelnen Ring oder Mitte antippen</p><button type="button" class="back" hidden>Gesamtbild</button></div>
 <article class="dim on" id="zx"><h3>Gesamtbild</h3>
-<ul class="ov"><li><button type="button" data-go="z0">Leitidee und Handlungsfelder</button></li><li><button type="button" data-go="z1">Kompetenzorientierung</button></li><li><button type="button" data-go="z2">Kognitive Aktivierung</button></li><li><button type="button" data-go="z3">Problemlösen und Flexibilität</button></li><li><button type="button" data-go="z4">Sprache</button></li><li><button type="button" data-go="z5">Kooperation</button></li><li><button type="button" data-go="z6">Differenzierung</button></li></ul>
+<button type="button" class="ov0" data-go="z0"><span>Mitte</span>Leitidee und Handlungsfelder</button>
+<p class="ovh">Die sechs Zieldimensionen</p>
+<ul class="ov"><li><button type="button" data-go="z1">Kompetenzorientierung</button></li><li><button type="button" data-go="z2">Kognitive Aktivierung</button></li><li><button type="button" data-go="z3">Problemlösen und Flexibilität</button></li><li><button type="button" data-go="z4">Sprache</button></li><li><button type="button" data-go="z5">Kooperation</button></li><li><button type="button" data-go="z6">Differenzierung</button></li></ul>
 </article>
 <article class="dim" id="z0"><h3>Leitidee und Handlungsfelder</h3>
 <p class="quote">Wir verstehen Mathematik als Wissenschaft der Muster, Strukturen und Beziehungen.</p>
@@ -190,7 +202,7 @@ footer{font:14px/1.5 Inter,system-ui,sans-serif;color:var(--mute);border:0!impor
   <h2>Strategische Entwicklungsperspektiven</h2>
   <ul class="pts"><li>Die folgenden Entwicklungsperspektiven benennen zentrale Ansatzpunkte für die Weiterentwicklung der Lehre im Fach Mathematik.</li><li>Sie zielen darauf ab, die Qualität der Ausbildung systematisch zu stärken, die Kohärenz zwischen einzelnen Lehrveranstaltungen weiter zu erhöhen und das Studium des Faches Mathematik für Studierende attraktiver zu gestalten.</li><li>Damit leisten sie einen Beitrag zur nachhaltigen Profilierung des Fachs Mathematik innerhalb der Studiengänge der PH Luzern.</li></ul>
   <div class="tiles" role="group" aria-label="Entwicklungsperspektiven"><button class="tile on" type="button" id="t1" data-p="p1"><span class="n">1</span>Curriculare Kohärenz stärken</button><button class="tile" type="button" id="t2" data-p="p2"><span class="n">2</span>Mathematisches Lernen erfahrbar und analysierbar machen</button><button class="tile" type="button" id="t3" data-p="p3"><span class="n">3</span>Aufgaben- und Interaktionskultur weiterentwickeln</button><button class="tile" type="button" id="t4" data-p="p4"><span class="n">4</span>Gemeinsame Qualitätsentwicklung im Fachteam etablieren</button><button class="tile" type="button" id="t5" data-p="p5"><span class="n">5</span>Forschungs- und Entwicklungsdesiderate identifizieren</button></div>
-  <div class="pt on" id="p1"><h3>Curriculare Kohärenz stärken</h3><ul class="pts"><li>Die Mathematikausbildung wird so weiterentwickelt, dass die Zieldimensionen über Modulgrenzen hinweg kohärent aufgebaut, vertieft und zunehmend handlungswirksam werden.</li></ul></div><div class="pt" id="p2"><h3>Mathematisches Lernen erfahrbar und analysierbar machen</h3><ul class="pts"><li>Lehrveranstaltungen im Fach Mathematik sollen mathematische Lernprozesse nicht nur thematisieren, sondern Studierenden in hochschuldidaktisch angemessener Weise erfahrbar machen.</li><li>Die Erfahrungen werden als mathematisch und mathematikdidaktisch anspruchsvolle Lerngelegenheiten verstanden, die systematisch analysiert und auf die Planung, Durchführung und Reflexion des eigenen Mathematikunterrichts bezogen werden.</li><li>So werden wissenschaftlich-reflexives Verstehen und praktisch-pädagogisches Können miteinander verbunden.</li></ul></div><div class="pt" id="p3"><h3>Aufgaben- und Interaktionskultur weiterentwickeln</h3><ul class="pts"><li>Die Weiterentwicklung der Lehre legt besonderes Gewicht auf Aufgaben mit hohem Aktivierungspotenzial, deren Inszenierung im Unterricht und auf gemeinsame Reflexionsanlässe, die mathematisches Denken sichtbar machen und weiterentwickeln.</li><li>Damit soll ein mechanisches, unreflektiertes Abarbeiten von Aufgabenplantagen verhindert werden.</li></ul></div><div class="pt" id="p4"><h3>Gemeinsame Qualitätsentwicklung im Fachteam etablieren</h3><ul class="pts"><li>Die Zieldimensionen bilden eine Grundlage für die fachinterne Qualitätsentwicklung, für Absprachen zwischen Modulteams und für die Evaluation der Mathematikausbildung.</li><li>Gleichzeitig unterstützen sie eine transparente Kommunikation der Ziele, Schwerpunkte und Qualitätsansprüche des Fachstudiums gegenüber Studierenden, übergeordneten Leitungspersonen und weiteren Anspruchsgruppen.</li></ul></div><div class="pt" id="p5"><h3>Forschungs- und Entwicklungsdesiderate identifizieren</h3><ul class="pts"><li>Schliesslich dienen die Zieldimensionen auch dazu, offene Fragen, Wissenslücken und Entwicklungsbedarfe der Mathematikausbildung und der Mathematikdidaktik systematisch zu identifizieren.</li><li>Auf dieser Grundlage können Forschungsfragen, Entwicklungsprojekte und fachinterne Schwerpunktsetzungen abgeleitet werden.</li><li>Damit wird die Weiterentwicklung der Lehre nicht nur reaktiv, sondern vorausschauend, wissenschaftsbasiert und profilbildend gestaltet.</li></ul></div>
+  <div class="pt on first" id="p1"><h3>Curriculare Kohärenz stärken</h3><ul class="pts"><li>Die Mathematikausbildung wird so weiterentwickelt, dass die Zieldimensionen über Modulgrenzen hinweg kohärent aufgebaut, vertieft und zunehmend handlungswirksam werden.</li></ul></div><div class="pt" id="p2"><h3>Mathematisches Lernen erfahrbar und analysierbar machen</h3><ul class="pts"><li>Lehrveranstaltungen im Fach Mathematik sollen mathematische Lernprozesse nicht nur thematisieren, sondern Studierenden in hochschuldidaktisch angemessener Weise erfahrbar machen.</li><li>Die Erfahrungen werden als mathematisch und mathematikdidaktisch anspruchsvolle Lerngelegenheiten verstanden, die systematisch analysiert und auf die Planung, Durchführung und Reflexion des eigenen Mathematikunterrichts bezogen werden.</li><li>So werden wissenschaftlich-reflexives Verstehen und praktisch-pädagogisches Können miteinander verbunden.</li></ul></div><div class="pt" id="p3"><h3>Aufgaben- und Interaktionskultur weiterentwickeln</h3><ul class="pts"><li>Die Weiterentwicklung der Lehre legt besonderes Gewicht auf Aufgaben mit hohem Aktivierungspotenzial, deren Inszenierung im Unterricht und auf gemeinsame Reflexionsanlässe, die mathematisches Denken sichtbar machen und weiterentwickeln.</li><li>Damit soll ein mechanisches, unreflektiertes Abarbeiten von Aufgabenplantagen verhindert werden.</li></ul></div><div class="pt" id="p4"><h3>Gemeinsame Qualitätsentwicklung im Fachteam etablieren</h3><ul class="pts"><li>Die Zieldimensionen bilden eine Grundlage für die fachinterne Qualitätsentwicklung, für Absprachen zwischen Modulteams und für die Evaluation der Mathematikausbildung.</li><li>Gleichzeitig unterstützen sie eine transparente Kommunikation der Ziele, Schwerpunkte und Qualitätsansprüche des Fachstudiums gegenüber Studierenden, übergeordneten Leitungspersonen und weiteren Anspruchsgruppen.</li></ul></div><div class="pt" id="p5"><h3>Forschungs- und Entwicklungsdesiderate identifizieren</h3><ul class="pts"><li>Schliesslich dienen die Zieldimensionen auch dazu, offene Fragen, Wissenslücken und Entwicklungsbedarfe der Mathematikausbildung und der Mathematikdidaktik systematisch zu identifizieren.</li><li>Auf dieser Grundlage können Forschungsfragen, Entwicklungsprojekte und fachinterne Schwerpunktsetzungen abgeleitet werden.</li><li>Damit wird die Weiterentwicklung der Lehre nicht nur reaktiv, sondern vorausschauend, wissenschaftsbasiert und profilbildend gestaltet.</li></ul></div>
  </div>
 </section>
 
@@ -234,7 +246,7 @@ const reset=()=>{for(const n of pie.querySelectorAll('.sl,.mid')){n.classList.re
  pie.classList.remove('sel');back.hidden=true;
  for(const d of document.querySelectorAll('.dim')){d.classList.toggle('on',d.id==='zx');d.classList.remove('hasHi')}};
 back.addEventListener('click',reset);
-document.querySelector('.ov').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)pick(pie.querySelector(`[data-id="${b.dataset.go}"]`),'')});
+document.querySelector('#zx').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)pick(pie.querySelector(`[data-id="${b.dataset.go}"]`),'')});
 const pick=(el,ring)=>{if(el.classList.contains('on')&&!ring&&!el.dataset.hi)return reset();
  if(ring&&el.classList.contains('on')&&el.dataset.hi===ring)ring='';
  pie.classList.add('sel');back.hidden=false;
@@ -251,7 +263,7 @@ pie.addEventListener('keydown',e=>{const el=e.target.closest('.sl,.mid');if(el&&
 const tiles=document.querySelector('.tiles');
 tiles.addEventListener('click',e=>{const b=e.target.closest('.tile');if(!b)return;
  for(const t of tiles.children)t.classList.toggle('on',t===b);
- for(const p of document.querySelectorAll('.pt'))p.classList.toggle('on',p.id===b.dataset.p)});
+ for(const p of document.querySelectorAll('.pt')){const on=p.id===b.dataset.p;p.classList.toggle('on',on);p.classList.toggle('first',on&&b.id==='t1');p.classList.toggle('last',on&&b.id==='t5')}});
 }
 </script>
 </body>
