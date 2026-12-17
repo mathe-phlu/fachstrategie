@@ -61,6 +61,12 @@ p{margin:0 0 14px;max-width:68ch}
 .sw.r1,.ring.r1 h4::before{background:var(--c1);outline:1px solid var(--c2)}.sw.r2,.ring.r2 h4::before{background:var(--c2)}.sw.r3,.ring.r3 h4::before{background:var(--c3)}
 .kicker{font:600 14px/1.3 Inter,system-ui,sans-serif;color:var(--mute);margin:0 0 10px}
 .dim{display:none}.dim.on{display:block}
+.ptop{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}.ptop .kicker{margin:0}
+.back{font:600 14px Inter,system-ui,sans-serif;color:var(--blue);background:var(--blue2);border:0;border-radius:999px;padding:0 16px;min-height:40px;cursor:pointer}
+.back[hidden]{display:none}
+.ov{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.ov button{width:100%;text-align:left;font:600 16px Inter,system-ui,sans-serif;color:var(--ink);background:var(--soft);border:0;border-radius:8px;padding:12px 14px;min-height:44px;cursor:pointer}
+.ov button:hover{background:var(--blue2)}
 .ring{border-top:1px solid var(--rule);padding:12px 12px 4px;margin:0 -12px;border-radius:8px;transition:opacity .2s,background .2s}
 .dim.hasHi .ring{opacity:.45}.dim.hasHi .ring.hi{opacity:1;background:var(--soft);border-top-color:transparent;box-shadow:inset 4px 0 0 var(--c3)}
 .ring h4{margin:0 0 6px;font:600 15px/1.3 Inter,system-ui,sans-serif;display:flex;gap:8px;align-items:center}
@@ -140,7 +146,10 @@ footer{font:14px/1.5 Inter,system-ui,sans-serif;color:var(--mute);border:0!impor
    </ol>
   </div>
   <div class="panel">
-   <p class="kicker">Kuchenstück, einzelnen Ring oder Mitte antippen</p>
+   <div class="ptop"><p class="kicker">Kuchenstück, einzelnen Ring oder Mitte antippen</p><button type="button" class="back" hidden>Gesamtbild</button></div>
+<article class="dim on" id="zx"><h3>Gesamtbild</h3>
+<ul class="ov"><li><button type="button" data-go="z0">Leitidee und Handlungsfelder</button></li><li><button type="button" data-go="z1">Kompetenzorientierung</button></li><li><button type="button" data-go="z2">Kognitive Aktivierung</button></li><li><button type="button" data-go="z3">Problemlösen und Flexibilität</button></li><li><button type="button" data-go="z4">Sprache</button></li><li><button type="button" data-go="z5">Kooperation</button></li><li><button type="button" data-go="z6">Differenzierung</button></li></ul>
+</article>
 <article class="dim" id="z0"><h3>Leitidee und Handlungsfelder</h3>
 <p class="quote">Wir verstehen Mathematik als Wissenschaft der Muster, Strukturen und Beziehungen.</p>
 <p>Als solche ermöglicht sie, die Welt zu erschliessen. Gleichzeitig bildet sie eine eigenständige, deduktiv geordnete innere Gedankenwelt. Beide Facetten eröffnen zahlreiche Möglichkeiten, ausser- und innermathematische Probleme zu lösen und dabei das eigene Denken weiterzuentwickeln und zu reflektieren (in Anlehnung an Winter, 1990).</p><p>Entsprechend soll Mathematikunterricht dazu befähigen, Muster, Strukturen und Beziehungen zu erkennen, zu untersuchen und zu beschreiben sowie Probleme reflektiert zu lösen. An dieses Verständnis knüpft die Mathematikausbildung an der PH Luzern an: Sie verbindet fachwissenschaftliche Grundlagen mit mathematikdidaktischen Perspektiven und richtet sie auf zentrale Handlungsfelder des Mathematikunterrichts und auf die entsprechenden Professionskompetenzen aus. Die Handlungsfelder dienen dabei als Bezugspunkte, um die angestrebten Professionskompetenzen anhand konkreter beruflicher Anforderungen zu präzisieren. Für die Mathematikausbildung stehen insbesondere Aspekte aus den Handlungsfeldern D und E (sowie den entsprechenden Professionskompetenzen) des Referenzrahmens im Vordergrund:</p>
@@ -152,7 +161,7 @@ footer{font:14px/1.5 Inter,system-ui,sans-serif;color:var(--mute);border:0!impor
 <p>Darüber hinaus trägt die Ausbildung im Fach Mathematik punktuell auch zu allen anderen Handlungsfeldern des Referenzrahmens bei. Beispielsweise schafft Fachkompetenz das Fundament für gemeinsame Intentionalität und somit für einen zentralen Aspekt einer tragfähigen Beziehung (Handlungsfeld A) zwischen Lehrenden und Lernenden (Reichenbach &amp; Achermann, 2025), für die Persönlichkeitsentwicklung der Lernenden (Handlungsfeld C), für das Einnehmen einer professionellen Rolle als Lehrkraft (Handlungsfeld G) und für die Begegnung mit Veränderungen in der Gesellschaft (Handlungsfeld H).</p>
 <div class="refs"><p>Winter, H. (1990). Bürger und Mathematik. <i>ZDM, 22</i>(4), 131–146.</p><p>Reichenbach, R. &amp; Achermann, B. (2025). Eltern wollen zu sehr von ihren Kindern geliebt werden. <i>Das Magazin</i>, 2025(43).</p></div>
 </article>
-<article class="dim on" id="z1"><h3>Kompetenzorientierung</h3><div class="ring r1"><h4>Fachliche Grundlagen</h4><p>Studierende erleben in den Lehrveranstaltungen eine auf den Aufbau mathematischer und mathematikdidaktischer Kompetenzen ausgerichtete Lehre.</p><p>Für die Mathematik typische Denkweisen wie Vergleichen, Ordnen, Klassifizieren, Verallgemeinern, Begründen und Darstellen werden gezielt gefördert.</p></div><div class="ring r2"><h4>Lerngelegenheiten gestalten und analysieren</h4><p>Das beinhaltet, dass sie lernen, kompetenzorientierte Lernangebote für den Mathematikunterricht zu planen, umzusetzen und zu begleiten.</p></div><div class="ring r3"><h4>Umsetzung im Unterricht</h4><p>Auf beiden Ebenen zielen die Lernangebote darauf ab, mathematische Denkprozesse anzuregen und zentrale fachliche Zusammenhänge sichtbar zu machen. Inhalts- und Prozessdimension werden dabei in gleichem Masse berücksichtigt.</p></div></article>
+<article class="dim" id="z1"><h3>Kompetenzorientierung</h3><div class="ring r1"><h4>Fachliche Grundlagen</h4><p>Studierende erleben in den Lehrveranstaltungen eine auf den Aufbau mathematischer und mathematikdidaktischer Kompetenzen ausgerichtete Lehre.</p><p>Für die Mathematik typische Denkweisen wie Vergleichen, Ordnen, Klassifizieren, Verallgemeinern, Begründen und Darstellen werden gezielt gefördert.</p></div><div class="ring r2"><h4>Lerngelegenheiten gestalten und analysieren</h4><p>Das beinhaltet, dass sie lernen, kompetenzorientierte Lernangebote für den Mathematikunterricht zu planen, umzusetzen und zu begleiten.</p></div><div class="ring r3"><h4>Umsetzung im Unterricht</h4><p>Auf beiden Ebenen zielen die Lernangebote darauf ab, mathematische Denkprozesse anzuregen und zentrale fachliche Zusammenhänge sichtbar zu machen. Inhalts- und Prozessdimension werden dabei in gleichem Masse berücksichtigt.</p></div></article>
 <article class="dim" id="z2"><h3>Kognitive Aktivierung</h3><div class="ring r1"><h4>Fachliche Grundlagen</h4><p>Studierende erleben in den Lehrveranstaltungen kognitiv aktivierende Lerngelegenheiten und reflektieren deren Gestaltung.</p><p>Ebenso werden bedeutsame innermathematische Problemstellungen ohne direkten lebensweltlichen Bezug einbezogen, um ein authentisches Bild von Mathematik zu vermitteln.</p></div><div class="ring r2"><h4>Lerngelegenheiten gestalten und analysieren</h4><p>Auf beiden Ebenen sind die Auswahl von Lerngelegenheiten mit hohem Aktivierungspotenzial, deren Inszenierung sowie die Begleitung der Lernenden zentral. Lebensweltliche Phänomene werden genutzt, wo sie authentische Zugänge zu mathematischen Fragestellungen eröffnen.</p><p>Darüber hinaus wird das Aktivierungspotenzial digitaler Medien auf beiden Ebenen gezielt genutzt.</p></div><div class="ring r3"><h4>Umsetzung im Unterricht</h4><p>Zugleich werden sie befähigt, selbst Mathematikunterricht so zu gestalten, dass Lernende herausgefordert werden, mathematische Zusammenhänge zu analysieren, Lösungswege zu begründen, Darstellungen zu verknüpfen und unterschiedliche Strategien zu reflektieren.</p><p>Im schulischen Unterricht gewinnen letztere [innermathematische Problemstellungen] mit zunehmendem Alter der Schülerinnen und Schüler an Gewicht.</p></div></article>
 <article class="dim" id="z3"><h3>Problemlösen und Flexibilität</h3><div class="ring r1"><h4>Fachliche Grundlagen</h4><p>Mathematisches Lernen umfasst den sicheren, reflektierten und flexiblen Umgang mit mathematischen Verfahren, Strategien und Darstellungen. In den Lehrveranstaltungen bearbeiten Studierende Probleme auf unterschiedlichen Wegen, beurteilen Lösungswege hinsichtlich ihrer Angemessenheit und wählen situativ geeignete Strategien und Repräsentationsformen aus.</p></div><div class="ring r2"><h4>Lerngelegenheiten gestalten und analysieren</h4><p>Darüber hinaus lernen die Studierenden, Lerngelegenheiten so zu gestalten und zu begleiten, dass der sichere, reflektierte und flexible Umgang mit mathematischen Verfahren, Strategien und Repräsentationsformen bei Schülerinnen und Schülern gezielt gefördert wird.</p></div><div class="ring r3"><h4>Umsetzung im Unterricht</h4><p class="gap">Dazu sagt der Entwurf bei dieser Zieldimension noch nichts Eigenes.</p></div></article>
 <article class="dim" id="z4"><h3>Sprache</h3><div class="ring r1"><h4>Fachliche Grundlagen</h4><p>Mathematiklernen ist eng mit sprachlichen und kommunikativen Prozessen verbunden. In der Mathematik bieten sich zahlreiche Lerngelegenheiten zur Sprachentwicklung. Die Lehrveranstaltungen greifen diese Lerngelegenheiten auf und unterstützen die Studierenden dabei, ihre mathematischen Kommunikationsfähigkeiten weiterzuentwickeln.</p></div><div class="ring r2"><h4>Lerngelegenheiten gestalten und analysieren</h4><p class="gap">Dazu sagt der Entwurf bei dieser Zieldimension noch nichts Eigenes.</p></div><div class="ring r3"><h4>Umsetzung im Unterricht</h4><p>Zugleich lernen die Studierenden, Mathematikunterricht sprachsensibel zu gestalten und die sprachliche Entwicklung der Schülerinnen und Schüler gezielt zu fördern.</p></div></article>
@@ -213,14 +222,22 @@ const arc=(a0,a1,r0,r1)=>{const [x0,y0]=P(a0,r1),[x1,y1]=P(a1,r1),[x2,y2]=P(a1,r
 const g=document.getElementById('slices');
 g.innerHTML=dims.map(([id,name],i)=>{const a0=i*60-30,a1=a0+60,m=a0+30,low=m>90&&m<270,r=low?301:291;
  const [sx,sy]=P(low?m+29:m-29,r),[ex,ey]=P(low?m-29:m+29,r);
- return `<g class="sl${i?'':' on'}" data-id="${id}" tabindex="0" role="button" aria-label="${name}">`+
+ return `<g class="sl" data-id="${id}" tabindex="0" role="button" aria-label="${name}">`+
  [0,1,2].map(k=>`<path class="r${k+1}" data-r="${k+1}" d="${arc(a0,a1,R[k],R[k+1])}"/>`).join('')+
  `<path class="lb" d="${arc(a0+.6,a1-.6,L[0],L[1])}"/>`+
  `<path id="lp${i}" d="M${f(sx)},${f(sy)}A${r},${r} 0 0,${low?0:1} ${f(ex)},${f(ey)}" fill="none" stroke="none"/>`+
  `<text><textPath href="#lp${i}" startOffset="50%" text-anchor="middle">${name}</textPath></text>`+
  `<path class="ol" d="${arc(a0,a1,R[0],L[1])}"/></g>`}).join('');
 const pie=document.querySelector('.pie');
-const pick=(el,ring)=>{if(ring&&el.classList.contains('on')&&el.dataset.hi===ring)ring='';
+const back=document.querySelector('.back');
+const reset=()=>{for(const n of pie.querySelectorAll('.sl,.mid')){n.classList.remove('on');delete n.dataset.hi}
+ pie.classList.remove('sel');back.hidden=true;
+ for(const d of document.querySelectorAll('.dim')){d.classList.toggle('on',d.id==='zx');d.classList.remove('hasHi')}};
+back.addEventListener('click',reset);
+document.querySelector('.ov').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)pick(pie.querySelector(`[data-id="${b.dataset.go}"]`),'')});
+const pick=(el,ring)=>{if(el.classList.contains('on')&&!ring&&!el.dataset.hi)return reset();
+ if(ring&&el.classList.contains('on')&&el.dataset.hi===ring)ring='';
+ pie.classList.add('sel');back.hidden=false;
  for(const n of pie.querySelectorAll('.sl,.mid')){n.classList.toggle('on',n===el);delete n.dataset.hi}
  if(ring){el.dataset.hi=ring;el.appendChild(el.querySelector(`path[data-r="${ring}"]`))}
  for(const d of document.querySelectorAll('.dim')){const on=d.id===el.dataset.id;d.classList.toggle('on',on);
@@ -228,9 +245,9 @@ const pick=(el,ring)=>{if(ring&&el.classList.contains('on')&&el.dataset.hi===rin
   for(const x of d.querySelectorAll('.ring'))x.classList.toggle('hi',on&&!!ring&&x.classList.contains('r'+ring))}
  if(ring){const t=document.querySelector(`#${el.dataset.id} .ring.r${ring}`);
   if(t&&matchMedia('(max-width:900px)').matches)t.scrollIntoView({behavior:'smooth',block:'nearest'})}};
-pie.addEventListener('click',e=>{const el=e.target.closest('.sl,.mid');if(el)pick(el,e.target.dataset.r||'')});
+pie.addEventListener('click',e=>{const el=e.target.closest('.sl,.mid');if(el)pick(el,e.target.dataset.r||'');else reset()});
 pie.addEventListener('keydown',e=>{const el=e.target.closest('.sl,.mid');if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(el,'')}});
-pie.classList.add('sel');
+
 const tiles=document.querySelector('.tiles');
 tiles.addEventListener('click',e=>{const b=e.target.closest('.tile');if(!b)return;
  for(const t of tiles.children)t.classList.toggle('on',t===b);
