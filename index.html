@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fachstrategie Mathematik 2026</title>
+<meta name="claude:search" content="Lesefassung einer Fachstrategie für die Mathematikausbildung einer Pädagogischen Hochschule, Entwurf. Ein antippbares Kuchendiagramm zeigt sechs Zieldimensionen um die Mathematik, jede in drei Ringen; die Mitte öffnet die Leitidee. Darunter Entwicklungsperspektiven als Kacheln und die Qualitätsentwicklung als vier Felder. Weisse Seite mit Serifenschrift, ähnlich einem Strategiepapier oder Leitbild.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8eaee);--mute:light-dark(#5a606b,#9aa1ad);
+--rule:light-dark(#dfe2e7,#262b33);--soft:light-dark(#f4f6f9,#161a21);
+--red:light-dark(#c1121f,#ff6b74);--blue:light-dark(#0b4f8a,#7fb6ea);--blue2:light-dark(#dbe8f4,#18324a);
+--c1:light-dark(#f6dcc9,#3d2a1d);--c1s:light-dark(#e8a77a,#9a6440);--c2:light-dark(#d6e6f3,#1b3247);--c2s:light-dark(#7fb0d9,#3f78a8);--c3:light-dark(#b9d3ea,#24425f);--c3h:light-dark(#a3c5e3,#2c5072);--c3s:light-dark(#0b4f8a,#1d66a8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Literata,Georgia,serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));border-bottom:1px solid var(--rule)}
+.wrap{max-width:1240px;margin-inline:auto}
+a{color:var(--blue)}
+h1,h2,h3{font-family:Literata,Georgia,serif;line-height:1.1;font-weight:600;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(26px,3vw,34px);margin-bottom:14px}
+h3{font-size:clamp(22px,2.4vw,28px);margin-bottom:14px}
+p{margin:0 0 14px;max-width:68ch}
+.ui{font-family:Inter,system-ui,sans-serif}
+.draft{display:inline-flex;gap:10px;align-items:center;font:600 14px/1 Inter,system-ui,sans-serif;color:var(--red);border:1.5px solid var(--red);border-radius:4px;padding:8px 12px;margin-bottom:20px}
+.draft span{color:var(--mute);font-weight:500}
+.sub{font-size:20px;line-height:1.45;color:var(--mute);margin:16px 0 22px;max-width:46ch}
+.lead{font:500 15px/1.4 Inter,system-ui,sans-serif;color:var(--mute);margin-bottom:10px}
+.aims{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.aims li{border-top:3px solid var(--blue);padding-top:12px;font-size:15.5px;line-height:1.5}
+.aims b{display:block;font:600 15px/1.3 Inter,system-ui,sans-serif;color:var(--blue);margin-bottom:6px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.pie{width:100%;max-width:600px;display:block;margin-inline:auto}
+.pie .sl,.pie .mid{cursor:pointer;outline:none}
+.pie .sl path{stroke:var(--bg);stroke-width:5}
+.pie .r1{fill:var(--c1)}.pie .r2{fill:var(--c2)}.pie .r3{fill:var(--c3)}
+.pie .sl.on .r1{fill:var(--c1s)}.pie .sl.on .r2{fill:var(--c2s)}.pie .sl.on .r3{fill:var(--c3s)}
+.pie .sl:hover .r3{fill:var(--c3h)}.pie .sl.on:hover .r3{fill:var(--c3s)}
+.pie .sl text{fill:var(--ink);font:600 16px Inter,system-ui,sans-serif;pointer-events:none}
+.pie .sl.on text{fill:#fff}
+.pie .mid circle{fill:var(--red);stroke:var(--bg);stroke-width:5}
+.pie .mid.on circle{stroke:var(--ink);stroke-width:4}
+.pie .mid text{fill:#fff;pointer-events:none;font-family:Literata,Georgia,serif}
+.pie .sl:focus-visible .r3,.pie .mid:focus-visible circle{stroke:var(--ink);stroke-width:4}
+.key{list-style:none;padding:0;margin:14px auto 0;max-width:600px;display:grid;gap:6px;font:15px/1.3 Inter,system-ui,sans-serif}
+.key li{display:flex;gap:10px;align-items:center}
+.sw{flex:none;width:18px;height:18px;border-radius:4px}
+.sw.r0{background:var(--red);border-radius:50%}
+.sw.r1,.ring.r1 h4::before{background:var(--c1s)}.sw.r2,.ring.r2 h4::before{background:var(--c2s)}.sw.r3,.ring.r3 h4::before{background:var(--c3s)}
+.kicker{font:600 14px/1.3 Inter,system-ui,sans-serif;color:var(--mute);margin:0 0 10px}
+.dim{display:none}.dim.on{display:block}
+.ring{border-top:1px solid var(--rule);padding:12px 0 4px}
+.ring h4{margin:0 0 6px;font:600 15px/1.3 Inter,system-ui,sans-serif;display:flex;gap:8px;align-items:center}
+.ring h4::before{content:"";width:12px;height:12px;border-radius:3px;flex:none}
+.ring p,.dim p{font-size:16px;margin-bottom:8px}
+.gap{color:var(--mute);font-style:italic}
+.quote{font-size:21px!important;line-height:1.4;border-left:3px solid var(--red);padding-left:16px}
+.hf{list-style:none;padding:0;margin:10px 0 14px}
+.hf li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--rule);font-size:16px}
+.hf i{font:600 15px/1 Inter,system-ui,sans-serif;font-style:normal;color:#fff;background:var(--blue);border-radius:50%;width:32px;height:32px;display:grid;place-items:center}
+.refs{border-top:1px solid var(--rule);padding-top:10px;margin-top:12px}
+.refs p{font:13.5px/1.45 Inter,system-ui,sans-serif!important;color:var(--mute);overflow-wrap:anywhere;max-width:none}
+.note{font:13.5px/1.4 Inter,system-ui,sans-serif;color:var(--mute);border-top:1px solid var(--rule);padding-top:10px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+figure{margin:0}
+figure img{max-width:100%;height:auto;display:block;border-radius:6px;border:1px solid var(--rule)}
+figcaption{font:14px/1.4 Inter,system-ui,sans-serif;color:var(--mute);margin-top:8px}
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:18px 0}
+.tile{font:600 15px/1.3 Inter,system-ui,sans-serif;text-align:left;color:var(--ink);background:var(--blue2);border:0;border-radius:8px;padding:14px;min-height:110px;cursor:pointer;display:flex;flex-direction:column;gap:10px}
+.tile .n{font:600 22px/1 Literata,Georgia,serif;color:var(--blue)}
+.tile:hover{background:var(--c3)}
+.tile.on{background:var(--blue);color:#fff}.tile.on .n{color:#fff}
+.tile:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.pt{display:none;max-width:76ch}.pt.on{display:block}
+.pt h3{color:var(--blue)}
+.q{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;position:relative}
+.q div{background:var(--blue2);border-radius:8px;padding:16px;font:15px/1.4 Inter,system-ui,sans-serif;min-height:96px}
+.q div:nth-child(odd){padding-right:44px}.q div:nth-child(even){padding-left:44px}
+.q b{display:block;font-size:16px;color:var(--blue);margin-bottom:4px}
+.q::after{content:"PDCA";position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:74px;height:74px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:600 15px/1 Inter,system-ui,sans-serif;border:5px solid var(--bg)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:6px}
+.card{background:var(--soft);border-radius:10px;padding:18px 18px 8px}
+.card h4,.fig summary{font:600 16px/1.3 Inter,system-ui,sans-serif;color:var(--blue);margin:0 0 10px}
+.pts{list-style:none;padding:0;margin:0 0 12px;max-width:72ch}
+.pts li{position:relative;padding-left:18px;margin-bottom:9px;font-size:16px;line-height:1.5}
+.pts li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--red)}
+.fig{margin-top:18px;border-top:1px solid var(--rule);padding-top:12px}
+.fig summary{cursor:pointer;min-height:44px;display:flex;align-items:center;margin:0}
+.fig[open] summary{margin-bottom:12px}
+footer{font:14px/1.5 Inter,system-ui,sans-serif;color:var(--mute);border:0!important}
+@media(max-width:860px){
+ .hero,.cols{grid-template-columns:minmax(0,1fr)}
+ .aims,.cards{grid-template-columns:minmax(0,1fr)}
+ .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+</style>
+</head>
+<body>
+
+<header class="band">
+ <div class="wrap">
+  <div class="draft">Entwurf <span>Stand: Juni 2026</span></div>
+  <h1>Fachstrategie Mathematik 2026</h1>
+  <p class="sub">Strategische Entwicklungsperspektiven und Zieldimensionen des Faches Mathematik im Rahmen der Ausbildung an der PH Luzern für die Strategieperiode 2035.</p>
+  <p class="lead">Mit der Fachstrategie Mathematik werden drei Ziele verfolgt:</p>
+  <ul class="aims"><li><b>Orientierung</b>Sie dient als Orientierungsrahmen für die Weiterentwicklung und Evaluation der Lehre im Fach Mathematik, beispielsweise im Rahmen von Studienplanreformen.</li><li><b>Kohärenz</b>Sie unterstützt die Kohärenzbildung innerhalb des Fachteams zwischen Stufen- und Modulteams sowie auch zwischen den Fächern und Studienbereichen eines Studiengangs. Damit knüpft sie an die Idee des Referenzrahmens der Pädagogischen Hochschule Luzern an.</li><li><b>Kommunikation</b>Sie schafft die Grundlage für die transparente Kommunikation der Ziele und Inhalte der Mathematikausbildung an der PH Luzern – sowohl für die Studierenden als auch für übergeordnete Gremien und Leitungspersonen.</li></ul>
+ </div>
+</header>
+
+<section class="band" id="kreis">
+ <div class="wrap hero">
+  <div>
+   <svg class="pie" viewBox="0 0 640 640" role="group" aria-label="Sechs Zieldimensionen um die Mathematik, je in drei Ringen">
+    <g id="slices"></g>
+    <g class="mid" data-id="z0" tabindex="0" role="button" aria-label="Leitidee und Handlungsfelder">
+     <circle cx="320" cy="320" r="96"/>
+     <text x="320" y="314" text-anchor="middle" font-size="25" font-weight="700">Mathematik</text>
+     <text x="320" y="340" text-anchor="middle" font-size="14">Muster, Strukturen,</text>
+     <text x="320" y="358" text-anchor="middle" font-size="14">Beziehungen</text>
+    </g>
+   </svg>
+   <ol class="key">
+    <li><span class="sw r0"></span>Mitte: Leitidee</li>
+    <li><span class="sw r1"></span>innen: Fachliche Grundlagen</li>
+    <li><span class="sw r2"></span>Mitte des Stücks: Lerngelegenheiten gestalten und analysieren</li>
+    <li><span class="sw r3"></span>aussen: Umsetzung im Unterricht</li>
+   </ol>
+  </div>
+  <div class="panel">
+   <p class="kicker">Kuchenstück oder Mitte antippen</p>
+<article class="dim" id="z0"><h3>Leitidee und Handlungsfelder</h3>
+<p class="quote">Wir verstehen Mathematik als Wissenschaft der Muster, Strukturen und Beziehungen.</p>
+<p>Als solche ermöglicht sie, die Welt zu erschliessen. Gleichzeitig bildet sie eine eigenständige, deduktiv geordnete innere Gedankenwelt. Beide Facetten eröffnen zahlreiche Möglichkeiten, ausser- und innermathematische Probleme zu lösen und dabei das eigene Denken weiterzuentwickeln und zu reflektieren (in Anlehnung an Winter, 1990).</p><p>Entsprechend soll Mathematikunterricht dazu befähigen, Muster, Strukturen und Beziehungen zu erkennen, zu untersuchen und zu beschreiben sowie Probleme reflektiert zu lösen. An dieses Verständnis knüpft die Mathematikausbildung an der PH Luzern an: Sie verbindet fachwissenschaftliche Grundlagen mit mathematikdidaktischen Perspektiven und richtet sie auf zentrale Handlungsfelder des Mathematikunterrichts und auf die entsprechenden Professionskompetenzen aus. Die Handlungsfelder dienen dabei als Bezugspunkte, um die angestrebten Professionskompetenzen anhand konkreter beruflicher Anforderungen zu präzisieren. Für die Mathematikausbildung stehen insbesondere Aspekte aus den Handlungsfeldern D und E (sowie den entsprechenden Professionskompetenzen) des Referenzrahmens im Vordergrund:</p>
+<ul class="hf">
+<li><i>D</i><span>Bereitstellen kognitiv aktivierender Lerngelegenheiten (Handlungsfeld D);</span></li>
+<li><i>E</i><span>Inszenierung und Begleitung mathematischer Lernprozesse (Handlungsfeld E);</span></li>
+<li><i>E</i><span>Beurteilung und Diagnostizieren mathematischer Lernstände und -ergebnisse (Handlungsfeld E).</span></li>
+</ul>
+<p>Darüber hinaus trägt die Ausbildung im Fach Mathematik punktuell auch zu allen anderen Handlungsfeldern des Referenzrahmens bei. Beispielsweise schafft Fachkompetenz das Fundament für gemeinsame Intentionalität und somit für einen zentralen Aspekt einer tragfähigen Beziehung (Handlungsfeld A) zwischen Lehrenden und Lernenden (Reichenbach &amp; Achermann, 2025), für die Persönlichkeitsentwicklung der Lernenden (Handlungsfeld C), für das Einnehmen einer professionellen Rolle als Lehrkraft (Handlungsfeld G) und für die Begegnung mit Veränderungen in der Gesellschaft (Handlungsfeld H).</p>
+<div class="refs"><p>Winter, H. (1990). Bürger und Mathematik. <i>ZDM, 22</i>(4), 131–146.</p><p>Reichenbach, R. &amp; Achermann, B. (2025). Eltern wollen zu sehr von ihren Kindern geliebt werden. <i>Das Magazin</i>, 2025(43).</p></div>
+</article>
+<article class="dim on" id="z1"><h3>Kompetenzorientierung</h3><div class="ring r1"><h4>Fachliche Grundlagen</h4><p>Studierende erleben in den Lehrveranstaltungen eine auf den Aufbau mathematischer und mathematikdidaktischer Kompetenzen ausgerichtete Lehre.</p><p>Für die Mathematik typische Denkweisen wie Vergleichen, Ordnen, Klassifizieren, Verallgemeinern, Begründen und Darstellen werden gezielt gefördert.</p></div><div class="ring r2"><h4>Lerngelegenheiten gestalten und analysieren</h4><p>Das beinhaltet, dass sie lernen, kompetenzorientierte Lernangebote für den Mathematikunterricht zu planen, umzusetzen und zu begleiten.</p></div><div class="ring r3"><h4>Umsetzung im Unterricht</h4><p>Auf beiden Ebenen zielen die Lernangebote darauf ab, mathematische Denkprozesse anzuregen und zentrale fachliche Zusammenhänge sichtbar zu machen. Inhalts- und Prozessdimension werden dabei in gleichem Masse berücksichtigt.</p></div></article>
+<article class="dim" id="z2"><h3>Kognitive Aktivierung</h3><div class="ring r1"><h4>Fachliche Grundlagen</h4><p>Studierende erleben in den Lehrveranstaltungen kognitiv aktivierende Lerngelegenheiten und reflektieren deren Gestaltung.</p><p>Ebenso werden bedeutsame innermathematische Problemstellungen ohne direkten lebensweltlichen Bezug einbezogen, um ein authentisches Bild von Mathematik zu vermitteln.</p></div><div class="ring r2"><h4>Lerngelegenheiten gestalten und analysieren</h4><p>Auf beiden Ebenen sind die Auswahl von Lerngelegenheiten mit hohem Aktivierungspotenzial, deren Inszenierung sowie die Begleitung der Lernenden zentral. Lebensweltliche Phänomene werden genutzt, wo sie authentische Zugänge zu mathematischen Fragestellungen eröffnen.</p><p>Darüber hinaus wird das Aktivierungspotenzial digitaler Medien auf beiden Ebenen gezielt genutzt.</p></div><div class="ring r3"><h4>Umsetzung im Unterricht</h4><p>Zugleich werden sie befähigt, selbst Mathematikunterricht so zu gestalten, dass Lernende herausgefordert werden, mathematische Zusammenhänge zu analysieren, Lösungswege zu begründen, Darstellungen zu verknüpfen und unterschiedliche Strategien zu reflektieren.</p><p>Im schulischen Unterricht gewinnen letztere [innermathematische Problemstellungen] mit zunehmendem Alter der Schülerinnen und Schüler an Gewicht.</p></div></article>
+<article class="dim" id="z3"><h3>Problemlösen und Flexibilität</h3><div class="ring r1"><h4>Fachliche Grundlagen</h4><p>Mathematisches Lernen umfasst den sicheren, reflektierten und flexiblen Umgang mit mathematischen Verfahren, Strategien und Darstellungen. In den Lehrveranstaltungen bearbeiten Studierende Probleme auf unterschiedlichen Wegen, beurteilen Lösungswege hinsichtlich ihrer Angemessenheit und wählen situativ geeignete Strategien und Repräsentationsformen aus.</p></div><div class="ring r2"><h4>Lerngelegenheiten gestalten und analysieren</h4><p>Darüber hinaus lernen die Studierenden, Lerngelegenheiten so zu gestalten und zu begleiten, dass der sichere, reflektierte und flexible Umgang mit mathematischen Verfahren, Strategien und Repräsentationsformen bei Schülerinnen und Schülern gezielt gefördert wird.</p></div><div class="ring r3"><h4>Umsetzung im Unterricht</h4><p class="gap">Dazu sagt der Entwurf bei dieser Zieldimension noch nichts Eigenes.</p></div></article>
+<article class="dim" id="z4"><h3>Sprache</h3><div class="ring r1"><h4>Fachliche Grundlagen</h4><p>Mathematiklernen ist eng mit sprachlichen und kommunikativen Prozessen verbunden. In der Mathematik bieten sich zahlreiche Lerngelegenheiten zur Sprachentwicklung. Die Lehrveranstaltungen greifen diese Lerngelegenheiten auf und unterstützen die Studierenden dabei, ihre mathematischen Kommunikationsfähigkeiten weiterzuentwickeln.</p></div><div class="ring r2"><h4>Lerngelegenheiten gestalten und analysieren</h4><p class="gap">Dazu sagt der Entwurf bei dieser Zieldimension noch nichts Eigenes.</p></div><div class="ring r3"><h4>Umsetzung im Unterricht</h4><p>Zugleich lernen die Studierenden, Mathematikunterricht sprachsensibel zu gestalten und die sprachliche Entwicklung der Schülerinnen und Schüler gezielt zu fördern.</p></div></article>
+<article class="dim" id="z5"><h3>Kooperation</h3><div class="ring r1"><h4>Fachliche Grundlagen</h4><p>Mathematische Lernprozesse werden häufig im Austausch angeregt. In kooperativen Lernarrangements lernen Studierende gemeinsam. Sie erfahren die Lerngruppe als Potenzial für ergiebige Lernprozesse.</p></div><div class="ring r2"><h4>Lerngelegenheiten gestalten und analysieren</h4><p>Darüber hinaus lernen sie, kooperative Lernarrangements im Mathematikunterricht so zu gestalten und zu begleiten, dass auch Schülerinnen und Schüler diese Möglichkeiten des kooperativen Lernens nutzen können.</p></div><div class="ring r3"><h4>Umsetzung im Unterricht</h4><p class="gap">Dazu sagt der Entwurf bei dieser Zieldimension noch nichts Eigenes.</p></div></article>
+<article class="dim" id="z6"><h3>Differenzierung</h3><div class="ring r1"><h4>Fachliche Grundlagen</h4><p>Mathematisches Lernen findet sowohl an der Hochschule als auch in der Schule unter heterogenen Lernvoraussetzungen statt. Differenzierung wird dabei als Angebot vielfältiger Zugänge, Darstellungen, Unterstützungsformen und Vertiefungsmöglichkeiten verstanden.</p><p>Die Lehrveranstaltungen berücksichtigen die unterschiedlichen Lernvoraussetzungen der Studierenden und fördern individuelle Lernwege.</p></div><div class="ring r2"><h4>Lerngelegenheiten gestalten und analysieren</h4><p>Zugleich erwerben die Studierenden Kompetenzen, um der Vielfalt der Schülerinnen und Schüler durch eine differenzierende Unterrichtsgestaltung gerecht zu werden.</p></div><div class="ring r3"><h4>Umsetzung im Unterricht</h4><p>Damit trägt die Mathematikausbildung zu einer diversitätssensiblen Hochschule bei und bereitet auf den Umgang mit Heterogenität im Mathematikunterricht vor.</p></div></article>
+   <p class="note">Die Zuordnung der Sätze zu den drei Ringen ist ein Vorschlag; der Wortlaut ist unverändert aus dem Entwurf.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="zieldimensionen">
+ <div class="wrap">
+  <h2>Zieldimensionen</h2>
+  <div class="cards"><div class="card"><h4>Wozu sie dienen</h4><ul class="pts"><li>Die folgenden Zieldimensionen konkretisieren die in Abschnitt 2 beschriebenen Handlungsfelder für die Ausbildung im Fach Mathematik an der PH Luzern.</li><li>Sie dienen als Orientierungsrahmen für die Planung, Durchführung, Evaluation und Weiterentwicklung einzelner Lehrveranstaltungen sowie ganzer Curricula.</li></ul></div><div class="card"><h4>Doppelte Funktion</h4><ul class="pts"><li>Die Zieldimensionen haben eine doppelte Funktion: Sie beschreiben erstens Qualitätsansprüche an die Gestaltung von Lehrveranstaltungen im Fach Mathematik.</li><li>Zweitens benennen sie zentrale professionsbezogene Kompetenzen, die Studierende im Verlauf der Ausbildung entwickeln sollen.</li><li>Am Beispiel der kognitiven Aktivierung zeigt sich diese doppelte Funktion besonders deutlich: Studierende sollen in der Ausbildung selbst anspruchsvolle und kognitiv aktivierende Lerngelegenheiten erfahren; zugleich sollen sie lernen, solche Lerngelegenheiten für den eigenen Mathematikunterricht zu planen, durchzuführen und zu reflektieren.</li></ul></div><div class="card"><h4>Einordnung und Gebrauch</h4><ul class="pts"><li>Die Zieldimensionen benennen zentrale Qualitätsdimensionen, die sich auch in Publikationen zu Qualitätsmerkmalen von Mathematikunterricht finden (z.B. Schoenfeld, 2020) und an Modelle der (allgemeindidaktischen) Unterrichtsqualität anknüpfen (z. B. Praetorius et al., 2025, vgl. Abbildung 1).</li><li>Die Zieldimensionen sind nicht als voneinander unabhängige, disjunkte Kategorien zu verstehen.</li><li>Vielmehr beschreiben sie unterschiedliche Perspektiven auf mathematische Lehr- und Lernprozesse, die je nach Zielsetzung einer Lehrveranstaltung unterschiedlich stark gewichtet werden sollen.</li><li>Damit ist ein Ausgangspunkt für die Planung von Lehrveranstaltungen, deren Analyse und Beurteilung geschaffen.</li><li>Gleichzeitig unterstützen die Zieldimensionen die Abstimmung einzelner Lehrveranstaltungen innerhalb von Modulfolgen sowie die kohärente, wissenschaftsbasierte Weiterentwicklung von Curricula.</li></ul></div></div>
+  <details class="fig"><summary>Abbildung 1 und Literatur zu den Zieldimensionen</summary>
+   <div class="cols"><figure>
+    <img src="fig.jpg" width="1293" height="732" alt="Kreismodell der Unterrichtsqualität: im Zentrum Auswahl und Thematisierung von Inhalten, Lernzielen und Methoden; darum kognitive Aktivierung, Unterstützung des Konsolidierens, Beurteilung und Feedback; aussen Klassenführung, Unterstützung der Eigenverantwortung, soziale Unterstützung und Adaptivität; links Unterrichtsziele und Angebote, rechts Nutzungen und Wirkungen.">
+    <figcaption>Abbildung 1: Modell der Unterrichtsqualität von Praetorius et al. 2025</figcaption>
+   </figure><div class="refs"><p>Schoenfeld, A. H. (2020). Reframing teacher knowledge: a research and development agenda. <i>ZDM Mathematics Education, 52</i>(2), 359–376. <a href="https://doi.org/10.1007/s11858-019-01057-5">doi.org/10.1007/s11858-019-01057-5</a></p><p>Praetorius, A. K., Martens, M. &amp; Wemmer-Rogh, W. (2025). Zentrale Konzepte und Modelle von Unterrichtsqualität und ihre Implikationen für Unterrichtspraxis und Forschung. In M. Syring, T. Bohl, A. Scheunpflug &amp; A. Gröschner (Hrsg.), <i>Studienbuch Bildungswissenschaften 2</i> (S. 45–64). Verlag Julius Klinkhardt. <a href="https://doi.org/10.36198/9783838562193-47-66">doi.org/10.36198/9783838562193-47-66</a></p></div></div>
+  </details>
+ </div>
+</section>
+
+<section class="band" id="perspektiven">
+ <div class="wrap">
+  <h2>Strategische Entwicklungsperspektiven</h2>
+  <ul class="pts"><li>Die folgenden Entwicklungsperspektiven benennen zentrale Ansatzpunkte für die Weiterentwicklung der Lehre im Fach Mathematik.</li><li>Sie zielen darauf ab, die Qualität der Ausbildung systematisch zu stärken, die Kohärenz zwischen einzelnen Lehrveranstaltungen weiter zu erhöhen und das Studium des Faches Mathematik für Studierende attraktiver zu gestalten.</li><li>Damit leisten sie einen Beitrag zur nachhaltigen Profilierung des Fachs Mathematik innerhalb der Studiengänge der PH Luzern.</li></ul>
+  <div class="tiles" role="group" aria-label="Entwicklungsperspektiven"><button class="tile on" type="button" id="t1" data-p="p1"><span class="n">1</span>Curriculare Kohärenz stärken</button><button class="tile" type="button" id="t2" data-p="p2"><span class="n">2</span>Mathematisches Lernen erfahrbar und analysierbar machen</button><button class="tile" type="button" id="t3" data-p="p3"><span class="n">3</span>Aufgaben- und Interaktionskultur weiterentwickeln</button><button class="tile" type="button" id="t4" data-p="p4"><span class="n">4</span>Gemeinsame Qualitätsentwicklung im Fachteam etablieren</button><button class="tile" type="button" id="t5" data-p="p5"><span class="n">5</span>Forschungs- und Entwicklungsdesiderate identifizieren</button></div>
+  <div class="pt on" id="p1"><h3>Curriculare Kohärenz stärken</h3><ul class="pts"><li>Die Mathematikausbildung wird so weiterentwickelt, dass die Zieldimensionen über Modulgrenzen hinweg kohärent aufgebaut, vertieft und zunehmend handlungswirksam werden.</li></ul></div><div class="pt" id="p2"><h3>Mathematisches Lernen erfahrbar und analysierbar machen</h3><ul class="pts"><li>Lehrveranstaltungen im Fach Mathematik sollen mathematische Lernprozesse nicht nur thematisieren, sondern Studierenden in hochschuldidaktisch angemessener Weise erfahrbar machen.</li><li>Die Erfahrungen werden als mathematisch und mathematikdidaktisch anspruchsvolle Lerngelegenheiten verstanden, die systematisch analysiert und auf die Planung, Durchführung und Reflexion des eigenen Mathematikunterrichts bezogen werden.</li><li>So werden wissenschaftlich-reflexives Verstehen und praktisch-pädagogisches Können miteinander verbunden.</li></ul></div><div class="pt" id="p3"><h3>Aufgaben- und Interaktionskultur weiterentwickeln</h3><ul class="pts"><li>Die Weiterentwicklung der Lehre legt besonderes Gewicht auf Aufgaben mit hohem Aktivierungspotenzial, deren Inszenierung im Unterricht und auf gemeinsame Reflexionsanlässe, die mathematisches Denken sichtbar machen und weiterentwickeln.</li><li>Damit soll ein mechanisches, unreflektiertes Abarbeiten von Aufgabenplantagen verhindert werden.</li></ul></div><div class="pt" id="p4"><h3>Gemeinsame Qualitätsentwicklung im Fachteam etablieren</h3><ul class="pts"><li>Die Zieldimensionen bilden eine Grundlage für die fachinterne Qualitätsentwicklung, für Absprachen zwischen Modulteams und für die Evaluation der Mathematikausbildung.</li><li>Gleichzeitig unterstützen sie eine transparente Kommunikation der Ziele, Schwerpunkte und Qualitätsansprüche des Fachstudiums gegenüber Studierenden, übergeordneten Leitungspersonen und weiteren Anspruchsgruppen.</li></ul></div><div class="pt" id="p5"><h3>Forschungs- und Entwicklungsdesiderate identifizieren</h3><ul class="pts"><li>Schliesslich dienen die Zieldimensionen auch dazu, offene Fragen, Wissenslücken und Entwicklungsbedarfe der Mathematikausbildung und der Mathematikdidaktik systematisch zu identifizieren.</li><li>Auf dieser Grundlage können Forschungsfragen, Entwicklungsprojekte und fachinterne Schwerpunktsetzungen abgeleitet werden.</li><li>Damit wird die Weiterentwicklung der Lehre nicht nur reaktiv, sondern vorausschauend, wissenschaftsbasiert und profilbildend gestaltet.</li></ul></div>
+ </div>
+</section>
+
+<section class="band" id="umsetzung">
+ <div class="wrap cols">
+  <div>
+   <h2>Umsetzung und Qualitätsentwicklung</h2>
+   <ul class="pts"><li>Die Entwicklungsperspektiven verstehen sich als Grundlage für einen kontinuierlichen Qualitätsentwicklungsprozess nach dem PDCA-Prinzip.</li><li>Sie sollen in der Planung und Abstimmung von Modulen, in der Evaluation von Lehrveranstaltungen sowie bei künftigen Studienplanentwicklungen aufgegriffen werden.</li><li>Berücksichtigt werden dabei:</li></ul>
+   <ul class="pts"><li>Die Zieldimensionen dienen dabei als gemeinsame Orientierung für die Beurteilung und Weiterentwicklung der Mathematikausbildung.</li></ul>
+  </div>
+  <div class="q">
+   <div><b>Zielqualität</b>die Ziele der Mathematikausbildung</div>
+   <div><b>Strukturqualität</b>die curricularen und organisatorischen Rahmenbedingungen</div>
+   <div><b>Prozessqualität</b>die Gestaltung der Lehr- und Lernprozesse</div>
+   <div><b>Ergebnisqualität</b>die erreichten Kompetenzen der Studierenden</div>
+  </div>
+ </div>
+</section>
+
+<footer class="band"><div class="wrap">Fachstrategie Mathematik 2026 · Entwurf, Stand: Juni 2026 · Fachbereich Mathematik, PH Luzern</div></footer>
+
+<script>
+{
+const dims=[[["Kompetenz-","orientierung"],"z1","Kompetenzorientierung"],[["Kognitive","Aktivierung"],"z2","Kognitive Aktivierung"],[["Problemlösen","und Flexibilität"],"z3","Problemlösen und Flexibilität"],[["Sprache"],"z4","Sprache"],[["Kooperation"],"z5","Kooperation"],[["Differen-","zierung"],"z6","Differenzierung"]];
+const c=320,R=[96,158,222,314],f=v=>v.toFixed(1);
+const P=(deg,r)=>{const a=(deg-90)*Math.PI/180;return [c+Math.cos(a)*r,c+Math.sin(a)*r]};
+const arc=(a0,a1,r0,r1)=>{const [x0,y0]=P(a0,r1),[x1,y1]=P(a1,r1),[x2,y2]=P(a1,r0),[x3,y3]=P(a0,r0);
+ return `M${f(x0)},${f(y0)}A${r1},${r1} 0 0,1 ${f(x1)},${f(y1)}L${f(x2)},${f(y2)}A${r0},${r0} 0 0,0 ${f(x3)},${f(y3)}Z`};
+const g=document.getElementById('slices');
+g.innerHTML=dims.map(([lines,id,name],i)=>{const a0=i*60-30,a1=a0+60,[tx,ty]=P(a0+30,268);
+ return `<g class="sl${i?'':' on'}" data-id="${id}" tabindex="0" role="button" aria-label="${name}">`+
+ [0,1,2].map(k=>`<path class="r${k+1}" d="${arc(a0,a1,R[k],R[k+1])}"/>`).join('')+
+ lines.map((t,k)=>`<text x="${f(tx)}" y="${f(ty+(k-(lines.length-1)/2)*20+6)}" text-anchor="middle">${t}</text>`).join('')+'</g>'}).join('');
+const pie=document.querySelector('.pie');
+const pick=el=>{for(const n of pie.querySelectorAll('.sl,.mid'))n.classList.toggle('on',n===el);
+ for(const d of document.querySelectorAll('.dim'))d.classList.toggle('on',d.id===el.dataset.id)};
+pie.addEventListener('click',e=>{const el=e.target.closest('.sl,.mid');if(el)pick(el)});
+pie.addEventListener('keydown',e=>{const el=e.target.closest('.sl,.mid');if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(el)}});
+const tiles=document.querySelector('.tiles');
+tiles.addEventListener('click',e=>{const b=e.target.closest('.tile');if(!b)return;
+ for(const t of tiles.children)t.classList.toggle('on',t===b);
+ for(const p of document.querySelectorAll('.pt'))p.classList.toggle('on',p.id===b.dataset.p)});
+}
+</script>
+</body>
+</html>
