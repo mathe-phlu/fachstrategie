@@ -43,6 +43,13 @@ p{margin:0 0 14px;max-width:68ch}
 .pie .sl text{fill:var(--ink);font:600 15px Inter,system-ui,sans-serif;pointer-events:none}
 .pie .lb{fill:var(--lb)}.pie .sl:hover .lb{fill:var(--lbh)}.pie .sl.on .lb{fill:var(--deep)}
 .pie .sl.on text{fill:#fff}
+.pie .sl{transition:opacity .2s}
+.pie.sel .sl:not(.on){opacity:.35}.pie.sel .sl:not(.on):hover{opacity:.7}
+.pie .sl path.ol{fill:none;stroke:none;pointer-events:none}
+.pie .sl.on path.ol{stroke:var(--ink);stroke-width:3}
+.pie .sl[data-hi] path[data-r]{opacity:.75}
+.pie .sl[data-hi="1"] path[data-r="1"],.pie .sl[data-hi="2"] path[data-r="2"],.pie .sl[data-hi="3"] path[data-r="3"]{opacity:1;stroke:var(--red);stroke-width:4}
+.pie .sl path[data-r]{transition:opacity .2s}
 .pie .mid circle{fill:var(--deep);stroke:var(--bg);stroke-width:5}
 .pie .mid.on circle{stroke:var(--c2);stroke-width:6}
 .pie .mid text{fill:#fff;pointer-events:none;font-family:Literata,Georgia,serif}
@@ -54,7 +61,8 @@ p{margin:0 0 14px;max-width:68ch}
 .sw.r1,.ring.r1 h4::before{background:var(--c1);outline:1px solid var(--c2)}.sw.r2,.ring.r2 h4::before{background:var(--c2)}.sw.r3,.ring.r3 h4::before{background:var(--c3)}
 .kicker{font:600 14px/1.3 Inter,system-ui,sans-serif;color:var(--mute);margin:0 0 10px}
 .dim{display:none}.dim.on{display:block}
-.ring{border-top:1px solid var(--rule);padding:12px 0 4px}
+.ring{border-top:1px solid var(--rule);padding:12px 12px 4px;margin:0 -12px;border-radius:8px;transition:opacity .2s,background .2s}
+.dim.hasHi .ring{opacity:.45}.dim.hasHi .ring.hi{opacity:1;background:var(--soft);border-top-color:transparent;box-shadow:inset 4px 0 0 var(--c3)}
 .ring h4{margin:0 0 6px;font:600 15px/1.3 Inter,system-ui,sans-serif;display:flex;gap:8px;align-items:center}
 .ring h4::before{content:"";width:12px;height:12px;border-radius:3px;flex:none}
 .ring p,.dim p{font-size:16px;margin-bottom:8px}
@@ -132,7 +140,7 @@ footer{font:14px/1.5 Inter,system-ui,sans-serif;color:var(--mute);border:0!impor
    </ol>
   </div>
   <div class="panel">
-   <p class="kicker">Kuchenstück oder Mitte antippen</p>
+   <p class="kicker">Kuchenstück, einzelnen Ring oder Mitte antippen</p>
 <article class="dim" id="z0"><h3>Leitidee und Handlungsfelder</h3>
 <p class="quote">Wir verstehen Mathematik als Wissenschaft der Muster, Strukturen und Beziehungen.</p>
 <p>Als solche ermöglicht sie, die Welt zu erschliessen. Gleichzeitig bildet sie eine eigenständige, deduktiv geordnete innere Gedankenwelt. Beide Facetten eröffnen zahlreiche Möglichkeiten, ausser- und innermathematische Probleme zu lösen und dabei das eigene Denken weiterzuentwickeln und zu reflektieren (in Anlehnung an Winter, 1990).</p><p>Entsprechend soll Mathematikunterricht dazu befähigen, Muster, Strukturen und Beziehungen zu erkennen, zu untersuchen und zu beschreiben sowie Probleme reflektiert zu lösen. An dieses Verständnis knüpft die Mathematikausbildung an der PH Luzern an: Sie verbindet fachwissenschaftliche Grundlagen mit mathematikdidaktischen Perspektiven und richtet sie auf zentrale Handlungsfelder des Mathematikunterrichts und auf die entsprechenden Professionskompetenzen aus. Die Handlungsfelder dienen dabei als Bezugspunkte, um die angestrebten Professionskompetenzen anhand konkreter beruflicher Anforderungen zu präzisieren. Für die Mathematikausbildung stehen insbesondere Aspekte aus den Handlungsfeldern D und E (sowie den entsprechenden Professionskompetenzen) des Referenzrahmens im Vordergrund:</p>
@@ -206,15 +214,23 @@ const g=document.getElementById('slices');
 g.innerHTML=dims.map(([id,name],i)=>{const a0=i*60-30,a1=a0+60,m=a0+30,low=m>90&&m<270,r=low?301:291;
  const [sx,sy]=P(low?m+29:m-29,r),[ex,ey]=P(low?m-29:m+29,r);
  return `<g class="sl${i?'':' on'}" data-id="${id}" tabindex="0" role="button" aria-label="${name}">`+
- [0,1,2].map(k=>`<path class="r${k+1}" d="${arc(a0,a1,R[k],R[k+1])}"/>`).join('')+
+ [0,1,2].map(k=>`<path class="r${k+1}" data-r="${k+1}" d="${arc(a0,a1,R[k],R[k+1])}"/>`).join('')+
  `<path class="lb" d="${arc(a0+.6,a1-.6,L[0],L[1])}"/>`+
  `<path id="lp${i}" d="M${f(sx)},${f(sy)}A${r},${r} 0 0,${low?0:1} ${f(ex)},${f(ey)}" fill="none" stroke="none"/>`+
- `<text><textPath href="#lp${i}" startOffset="50%" text-anchor="middle">${name}</textPath></text></g>`}).join('');
+ `<text><textPath href="#lp${i}" startOffset="50%" text-anchor="middle">${name}</textPath></text>`+
+ `<path class="ol" d="${arc(a0,a1,R[0],L[1])}"/></g>`}).join('');
 const pie=document.querySelector('.pie');
-const pick=el=>{for(const n of pie.querySelectorAll('.sl,.mid'))n.classList.toggle('on',n===el);
- for(const d of document.querySelectorAll('.dim'))d.classList.toggle('on',d.id===el.dataset.id)};
-pie.addEventListener('click',e=>{const el=e.target.closest('.sl,.mid');if(el)pick(el)});
-pie.addEventListener('keydown',e=>{const el=e.target.closest('.sl,.mid');if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(el)}});
+const pick=(el,ring)=>{if(ring&&el.classList.contains('on')&&el.dataset.hi===ring)ring='';
+ for(const n of pie.querySelectorAll('.sl,.mid')){n.classList.toggle('on',n===el);delete n.dataset.hi}
+ if(ring){el.dataset.hi=ring;el.appendChild(el.querySelector(`path[data-r="${ring}"]`))}
+ for(const d of document.querySelectorAll('.dim')){const on=d.id===el.dataset.id;d.classList.toggle('on',on);
+  d.classList.toggle('hasHi',on&&!!ring);
+  for(const x of d.querySelectorAll('.ring'))x.classList.toggle('hi',on&&!!ring&&x.classList.contains('r'+ring))}
+ if(ring){const t=document.querySelector(`#${el.dataset.id} .ring.r${ring}`);
+  if(t&&matchMedia('(max-width:900px)').matches)t.scrollIntoView({behavior:'smooth',block:'nearest'})}};
+pie.addEventListener('click',e=>{const el=e.target.closest('.sl,.mid');if(el)pick(el,e.target.dataset.r||'')});
+pie.addEventListener('keydown',e=>{const el=e.target.closest('.sl,.mid');if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(el,'')}});
+pie.classList.add('sel');
 const tiles=document.querySelector('.tiles');
 tiles.addEventListener('click',e=>{const b=e.target.closest('.tile');if(!b)return;
  for(const t of tiles.children)t.classList.toggle('on',t===b);
